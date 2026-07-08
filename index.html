@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸運大抽獎</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        textarea:focus {
+            border-color: #4facfe;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f0fdf4;
+            border: 2px dashed #4ade80;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result-title {
+            color: #166534;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .winner {
+            color: #15803d;
+            font-size: 24px;
+            font-weight: bold;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎉 幸運大抽獎 🎉</h1>
+    <p style="color: #666; font-size: 14px; text-align: left; margin-bottom: 5px;">請輸入抽獎名單（每行一個名字）：</p>
+    <textarea id="nameList" placeholder="王小明&#10;陳大華&#10;李美玲"></textarea>
+    
+    <button onclick="drawWinner()">開始抽獎</button>
+
+    <div class="result-box" id="resultBox">
+        <div class="result-title">✨ 恭喜中獎者 ✨</div>
+        <div class="winner" id="winnerName"></div>
+    </div>
+</div>
+
+<script>
+    function drawWinner() {
+        const textarea = document.getElementById('nameList');
+        const resultBox = document.getElementById('resultBox');
+        const winnerName = document.getElementById('winnerName');
+
+        // 將輸入的文字依換行拆分成陣列，並去除空白行
+        const names = textarea.value.split('\n')
+            .map(name => name.trim())
+            .filter(name => name !== '');
+
+        if (names.length === 0) {
+            alert('請先輸入至少一個抽獎名單喔！');
+            return;
+        }
+
+        // 隱藏上一次的結果
+        resultBox.style.display = 'none';
+
+        // 模擬滾動效果（增加抽獎儀式感）
+        let counter = 0;
+        const interval = setInterval(() => {
+            const randomIdx = Math.floor(Math.random() * names.length);
+            winnerName.textContent = names[randomIdx];
+            resultBox.style.display = 'block';
+            counter++;
+
+            if (counter > 10) {
+                clearInterval(interval);
+                // 最終決定中獎者
+                const finalIdx = Math.floor(Math.random() * names.length);
+                winnerName.textContent = "🏆 " + names[finalIdx] + " 🏆";
+            }
+        }, 100);
+    }
+</script>
+
+</body>
+</html>
